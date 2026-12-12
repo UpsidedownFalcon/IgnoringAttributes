@@ -1,0 +1,83 @@
+# =============================================================================
+# .gitattributes starter template. Commit this file at the repo root.
+#
+# - A pattern with no "/" in it matches that file name in every folder, at any
+#   depth, so nothing here needs repeating per directory.
+# - When several lines match a file, the later line wins (per attribute), so
+#   repo-specific rules belong at the bottom of this file.
+# - Git LFS must be set up once per machine by every contributor:
+#       git lfs install
+#   Without it Git silently commits these files as normal (non-LFS) files.
+# - Extensions are written as [pP][nN][gG] so .png, .PNG and .Png all match on
+#   Linux too (Git matches patterns case-sensitively there).
+# Reference: https://git-scm.com/docs/gitattributes
+# =============================================================================
+
+# --- Line endings -------------------------------------------------------------
+# Files Git detects as text are stored with LF and checked out with LF on every
+# platform. Files Git detects as binary are left untouched.
+* text=auto eol=lf
+
+# Windows batch scripts need CRLF in the working tree.
+*.[bB][aA][tT] text eol=crlf
+*.[cC][mM][dD] text eol=crlf
+
+# --- Git LFS: images and PDFs ---------------------------------------------------
+*.[pP][nN][gG]       filter=lfs diff=lfs merge=lfs -text
+*.[jJ][pP][gG]       filter=lfs diff=lfs merge=lfs -text
+*.[jJ][pP][eE][gG]   filter=lfs diff=lfs merge=lfs -text
+*.[gG][iI][fF]       filter=lfs diff=lfs merge=lfs -text
+*.[bB][mM][pP]       filter=lfs diff=lfs merge=lfs -text
+*.[tT][iI][fF]       filter=lfs diff=lfs merge=lfs -text
+*.[tT][iI][fF][fF]   filter=lfs diff=lfs merge=lfs -text
+*.[wW][eE][bB][pP]   filter=lfs diff=lfs merge=lfs -text
+*.[pP][dD][fF]       filter=lfs diff=lfs merge=lfs -text
+
+# --- Git LFS: tabular data ------------------------------------------------------
+# Every CSV goes to LFS (Git cannot select files by size). Git and GitHub will
+# not show line-by-line diffs for these. To keep a specific small CSV as normal
+# text, add an exception in the repo-specific section at the bottom.
+*.[cC][sS][vV]       filter=lfs diff=lfs merge=lfs -text
+
+# --- Git LFS: numeric data and ML ---------------------------------------------
+*.[nN][pP][zZ]               filter=lfs diff=lfs merge=lfs -text
+*.[nN][pP][yY]               filter=lfs diff=lfs merge=lfs -text
+*.[pP][aA][rR][qQ][uU][eE][tT] filter=lfs diff=lfs merge=lfs -text
+*.[hH]5                      filter=lfs diff=lfs merge=lfs -text
+*.[hH][dD][fF]5              filter=lfs diff=lfs merge=lfs -text
+*.[mM][aA][tT]               filter=lfs diff=lfs merge=lfs -text
+*.[pP][kK][lL]               filter=lfs diff=lfs merge=lfs -text
+*.[pP][tT]                   filter=lfs diff=lfs merge=lfs -text
+*.[pP][tT][hH]               filter=lfs diff=lfs merge=lfs -text
+*.[oO][nN][nN][xX]           filter=lfs diff=lfs merge=lfs -text
+*.[tT][fF][lL][iI][tT][eE]   filter=lfs diff=lfs merge=lfs -text
+
+# --- Git LFS: 3D and CAD models -------------------------------------------------
+*.[sS][tT][eE][pP]   filter=lfs diff=lfs merge=lfs -text
+*.[sS][tT][pP]       filter=lfs diff=lfs merge=lfs -text
+*.[sS][tT][lL]       filter=lfs diff=lfs merge=lfs -text
+*.3[mM][fF]          filter=lfs diff=lfs merge=lfs -text
+*.[wW][rR][lL]       filter=lfs diff=lfs merge=lfs -text
+# Note: .obj is also the extension of compiled object files on Windows.
+*.[oO][bB][jJ]       filter=lfs diff=lfs merge=lfs -text
+
+# --- Git LFS: archives ----------------------------------------------------------
+*.[zZ][iI][pP]               filter=lfs diff=lfs merge=lfs -text
+*.7[zZ]                      filter=lfs diff=lfs merge=lfs -text
+*.[tT][aA][rR].[gG][zZ]      filter=lfs diff=lfs merge=lfs -text
+*.[tT][gG][zZ]               filter=lfs diff=lfs merge=lfs -text
+
+# --- Git LFS: video and audio ---------------------------------------------------
+*.[mM][pP]4          filter=lfs diff=lfs merge=lfs -text
+*.[mM][oO][vV]       filter=lfs diff=lfs merge=lfs -text
+*.[wW][aA][vV]       filter=lfs diff=lfs merge=lfs -text
+
+# =============================================================================
+# Repo-specific rules. Add below this line; they override everything above.
+#
+# Keep one small CSV as normal, diffable text instead of LFS:
+#   docs/pinmap.csv !filter !diff !merge text
+#
+# Send a whole output folder to LFS whatever the file types inside it:
+#   sims/out/** filter=lfs diff=lfs merge=lfs -text
+# =============================================================================

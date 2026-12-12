@@ -1,0 +1,134 @@
+# =============================================================================
+# .gitignore starter template. Commit this file at the repo root.
+# Repo-specific rules go at the bottom.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# KiCad, from: https://github.com/github/gitignore/blob/main/KiCad.gitignore
+# For PCBs designed using KiCad: https://www.kicad.org/
+# Format documentation: https://kicad.org/help/file-formats/
+# Changed from upstream: the "Exported BOM files" rules (*.xml, *.csv) are
+# removed so that CSV and XML files are tracked.
+# -----------------------------------------------------------------------------
+
+# Temporary files
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups
+*-cache*
+*-bak
+*-bak*
+*~
+~*
+_autosave-*
+\#auto_saved_files\#
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+fp-info-cache
+~*.lck
+\#auto_saved_files#
+
+# Netlist files (exported from Eeschema)
+*.net
+
+# Autorouter files (exported from Pcbnew)
+*.dsn
+*.ses
+
+# Archived Backups (KiCad 6.0)
+**/*-backups/*.zip
+
+# Local git-based history (KiCad 9.0+)
+.history
+
+# Local project settings
+*.kicad_prl
+
+# -----------------------------------------------------------------------------
+# VS Code, from:
+# https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
+# -----------------------------------------------------------------------------
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+!*.code-workspace
+
+# Built Visual Studio Code Extensions
+*.vsix
+
+# -----------------------------------------------------------------------------
+# Python: caches, virtual environments and notebook checkpoints only.
+# Subset of: https://github.com/github/gitignore/blob/main/Python.gitignore
+# Left out on purpose because they collide with ordinary hardware/firmware
+# folder and file names: build/, dist/, lib/, parts/, var/, downloads/,
+# target/, env/, *.log, *.spec, *.so, .env
+# -----------------------------------------------------------------------------
+
+# Byte-compiled / optimized files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Packaging metadata
+*.egg-info/
+.eggs/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Virtual environments
+.venv
+venv/
+
+# -----------------------------------------------------------------------------
+# OS clutter. Subset of the macOS, Windows and Linux templates in:
+# https://github.com/github/gitignore/tree/main/Global
+# -----------------------------------------------------------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+__MACOSX/
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.stackdump
+*.lnk
+
+# Linux
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# Repo-specific rules. Add below this line.
+# =============================================================================
